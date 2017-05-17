@@ -24,11 +24,14 @@ Easy, right?
 To create your own adapter, you should do the following:
 ```js
 /**
- if you want to create an adapter for your chain link, but use only this particular chain (not push the message further), do the following:
+ if you want to create an adapter for your chain link,
+ but use only this particular chain (not push the message further),
+ do the following:
 **/
 const { CustomChainLink } = require ('CustomChainLink');
 /**
-  Otherwise, use a chain.log function or find your particular chain link in chain.chainLinks array
+  Otherwise, use a chain.log function or find your particular
+  chain link in chain.chainLinks array
 **/
 class CustomAdapter {
    constructor(chain, settings){
