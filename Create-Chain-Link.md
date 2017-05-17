@@ -114,7 +114,7 @@ const { unicorn } = require('logtify')(...);
 
 ## Presets
 Chain may get some presets as part of the settings. You can create yours and process them within your particular chain link:
-```
+```js
 class CustomChainLink {
    constructor(settings, utility) {
       if (settings.presets) {
