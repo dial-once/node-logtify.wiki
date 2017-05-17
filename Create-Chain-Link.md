@@ -61,8 +61,8 @@ The message object contains the following set of properties:
       notify: {true}, // by default,
       stack: {string}, // in case message was given to log,
       ... (other metadata provided in runtime)
-      error: {Error}
-    }
+    },
+    error: {Error}
  }
 ```
 Message object also exposes the following function:
