@@ -91,7 +91,7 @@ module.exports = (configs) => {
 
 This way the chain will take the given configs, merged with the original chain's settings and pass it to the constructor of a ``class`` during the chain link initialization.
 
-### Exposing an adapter
+### Exposing an [adapter](https://github.com/dial-once/node-logtify/wiki/Create-Adapter)
 expose the wrapper function:
 ```js
 module.exports = (configs) => {
@@ -123,3 +123,6 @@ class CustomChainLink {
    }
 }
 ```
+
+### References:
+### [Create Adapter](https://github.com/dial-once/node-logtify/wiki/Create-Adapter)
