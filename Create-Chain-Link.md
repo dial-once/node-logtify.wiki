@@ -59,10 +59,10 @@ The message object contains the following set of properties:
     meta: {
       instanceId: {string},
       notify: {true}, // by default,
-      stack: {string}, // in case message was given to log,
+      stack: {string}, // in case error was given to log,
       ... (other metadata provided in runtime)
     },
-    error: {Error}
+    error: {Error} // in case message was an error
  }
 ```
 Message object also exposes the following function:
