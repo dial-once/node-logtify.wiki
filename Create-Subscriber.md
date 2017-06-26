@@ -70,12 +70,22 @@ module.exports = CustomSubscriber;
 ```
 expose the wrapper function:
 ```js
+const logtify = require('logtify');
+const streamBuffer = logtify.streamBuffer;
+const { stream } = logtify();
+
 module.exports = (configs) => {
    // some logic, validation, etc
-   return {
-      config: configs,
-      class: CustomSubscriber
+   const subscriberData = {
+    class: CustomSubscriber,
+    config: configs
    };
+
+   streamBuffer.addSubscriber(subscriberData);
+   const mergedConfigs = Object.assign({}, configs, stream.settings);
+   stream.subscribe(new CustomSubscriber(mergedConfigs));
+
+   return subscriberData;
 }
 ```
 
@@ -84,16 +94,26 @@ This way the stream will take the given configs, merged with the original stream
 ### Exposing an [adapter](https://github.com/dial-once/node-logtify/wiki/Create-Adapter)
 expose the wrapper function:
 ```js
+const logtify = require('logtify');
+const streamBuffer = logtify.streamBuffer;
+const { stream } = logtify();
+
 module.exports = (configs) => {
    // some logic, validation, etc
-   return {
-      config: configs,
-      class: CustomSubscriber,
-      adapter: {
-         name: 'unicorn',
-         class: MyCustomSubscriber
-      }
+   const subscriberData = {
+    class: CustomSubscriber,
+    config: configs,
+    adapter: {
+      name: 'unicorn',
+      class: CustomAdapter
+    }
    };
+
+   streamBuffer.addSubscriber(subscriberData);
+   const mergedConfigs = Object.assign({}, configs, stream.settings);
+   stream.subscribe(new CustomSubscriber(mergedConfigs));
+   stream.bindAdapter('unicorn', new CustomAdapter(stream, mergedConfigs));
+   return subscriberData;
 }
 ```
 
