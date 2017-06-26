@@ -1,21 +1,21 @@
-The aim of an adapter is to ease the syntax or expose some of the features, that a user may be willing to use without progressing along the chain:
+The aim of an adapter is to ease the syntax or expose some of the features, that a user may be willing to use.
 
 A basic adapter should be a class, accepting the following constructor arguments:
-* ``chain {Object}`` - instance of a chain
-* ``settings {Object}`` - chain settings
+* ``stream {Object}`` - instance of a stream
+* ``settings {Object}`` - stream settings
 
 Let's take a look at a ``Winston`` adapter, that is a default one, used inside a logger.
 
-Without it, a user will be forced to use the following api to use a logger:
+Without it, a user would have to use the following api to use a logger:
 ```js
-const { chain } = require('logtify')(...);
+const { stream } = require('logtify')(...);
 
-chain.log('info', 'My message', { metadata: { a: 'b'} });
+stream.log('info', 'My message', { metadata: { a: 'b'} });
 ```
 
 Thanks to a winston adapter, we can do the following:
 ```js
-const { chain, logger } = require('logtify')(...);
+const { stream, logger } = require('logtify')(...);
 
 logger.info('My message', { metadata: { a: 'b' } });
 ```
@@ -24,20 +24,14 @@ Easy, right?
 To create your own adapter, you should do the following:
 ```js
 /**
- if you want to create an adapter for your chain link,
- but use only this particular chain (not push the message further),
- do the following:
+ if you want to create an adapter for your subscriber, do the following:
 **/
-const { CustomChainLink } = require ('CustomChainLink');
-/**
-  Otherwise, use a chain.log function or find your particular
-  chain link in chain.chainLinks array
-**/
+const { CustomSubscriber } = require ('CustomSubscriber');
 class CustomAdapter {
-   constructor(chain, settings){
-      this.chain = chain;
+   constructor(stream, settings){
+      this.stream = stream;
       this.settings = settings || {};
-      this.chainLink = new CustomChainLink(this.settings, new chain.Utility());
+      this.subscriber = new CustomSubscriber(this.settings);
    }
    // your logic
 }
@@ -45,4 +39,4 @@ class CustomAdapter {
 module.exports = CustomAdapter;
 ```
 ### References:
-### [Create a Chain Link](https://github.com/dial-once/node-logtify/wiki/Create-Chain-Link)
+### [Create a Subscriber](https://github.com/dial-once/node-logtify/wiki/Create-Subscriber)
